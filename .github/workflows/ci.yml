@@ -41,18 +41,24 @@ jobs:
         shell: bash
         run: |
           xcodebuild -version
+          sdk_version=$(xcrun --sdk iphonesimulator --show-sdk-version)
           simulator_id=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
 
+          def runtime_version(name):
+              return tuple(map(int, name.split("-")[1:]))
+
+          sdk = tuple(map(int, sys.argv[1].split(".")))
           devices = json.load(sys.stdin)["devices"]
-          runtimes = [name for name in devices if name.startswith("com.apple.CoreSimulator.SimRuntime.iOS-")]
-          for runtime in sorted(runtimes, key=lambda name: tuple(map(int, name.split("-")[1:])), reverse=True):
+          runtimes = [name for name in devices
+                      if name.startswith("com.apple.CoreSimulator.SimRuntime.iOS-") and runtime_version(name) <= sdk]
+          for runtime in sorted(runtimes, key=runtime_version, reverse=True):
               for device in devices[runtime]:
                   if device["name"].startswith("iPhone"):
                       print(device["udid"])
                       raise SystemExit
-          sys.exit("No available iPhone simulator")
-          ')
+          sys.exit("No available iPhone simulator compatible with the selected Xcode")
+          ' "$sdk_version")
           xcodebuild test -scheme UsersAu -destination "platform=iOS Simulator,id=$simulator_id" \
             -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
 
