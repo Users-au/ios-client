@@ -1,6 +1,24 @@
-# Users.au iOS Client
+<div align="center">
 
-Add Users.au sign-in to an iOS app using Swift. The SDK opens the system authentication sheet and returns to your app after the tenant completes sign-in. It provides authorization code exchange with S256 PKCE, token refresh, and a typed Users.au user profile. Your tenant controls the sign-in methods and verification steps.
+# Users.au iOS SDK
+
+**Hosted sign-in for Swift apps.**
+
+[Install](#install) · [Register the app](#register-the-app) · [Sign in](#sign-in) · [Preview](#usersau-in-action) · [English docs](https://docs.users.au/integrations/ios-client) · [简体中文](https://docs.users.au/zh/integrations/ios-client)
+
+[![CI](https://img.shields.io/github/actions/workflow/status/Users-au/ios-client/ci.yml?branch=main&style=flat-square)](https://github.com/Users-au/ios-client/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+
+</div>
+
+The SDK opens the iOS system authentication sheet, then returns to your app when sign-in finishes.
+Use Swift Package Manager to add the SDK to an iOS 15 or later app.
+
+| OAuth 2.0 with PKCE | Session renewal | User profiles |
+| --- | --- | --- |
+| S256 authorization code flow for public clients. | Refresh tokens when your app needs a new access token. | Read typed identity claims from UserInfo. |
+
+> [!IMPORTANT]
+> Use a public authorization-code client with the exact callback registered for your app.
 
 ## Install
 
@@ -51,6 +69,20 @@ Treat `UsersAuError.cancelled` as the user dismissing sign-in. Use the pair `(co
 Store tokens in Keychain if you need to keep the app signed in across launches. Call `try await client.refresh(tokens)` before expiry and replace the stored token set with the returned value. Refresh one request at a time per session because the server may rotate the refresh token. If the session can no longer be renewed, sign in again.
 
 To sign out, clear the app's tokens and any app session, then open `client.configuration.browserLogoutURL` with `UIApplication.shared.open` to end the Users.au browser session. To offer an explicit account switch, pass `forceLogin: true` to `signIn`. To request a private system browser session, pass `prefersEphemeralSession: true`.
+
+## Users.au in action
+
+Users.au presents your project's hosted sign-in and verification screens in the system browser. These examples show the hosted experience. Your project settings determine which sign-in methods appear.
+
+<table>
+  <tr><th>Hosted sign-in</th><th>Verification step</th></tr>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/Users-au/frontend-client/4725269718010c1f4a123c1ae23b9cb23cd2ea79/docs/images/usersau-social.png" alt="Users.au sign-in with email and configured social providers" width="420"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/Users-au/frontend-client/4725269718010c1f4a123c1ae23b9cb23cd2ea79/docs/images/usersau-mfa.png" alt="Users.au authenticator-code challenge and recovery-code option" width="420"></td>
+  </tr>
+</table>
+
+[Users.au website](https://www.users.au) · [Image sources](https://github.com/Users-au/frontend-client/blob/4725269718010c1f4a123c1ae23b9cb23cd2ea79/docs/images/README.md)
 
 ## Development
 
