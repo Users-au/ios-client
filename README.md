@@ -4,7 +4,7 @@ Add Users.au sign-in to an iOS app using Swift. The SDK opens the system authent
 
 ## Install
 
-Requires iOS 15 or later and Xcode 15 or later. In Xcode, choose **File → Add Package Dependencies**, enter `https://github.com/Users-au/ios-client`, and add the **UsersAu** product. For an initial checkout, select the `main` branch.
+Requires iOS 15 or later and Xcode 15 or later. In Xcode, choose **File → Add Package Dependencies**, enter `https://github.com/Users-au/ios-client`, and add the **UsersAu** product. Select a [released version](https://github.com/Users-au/ios-client/releases) or the `main` branch to follow development.
 
 ## Register the app
 
@@ -55,5 +55,7 @@ To sign out, clear the app's tokens and any app session, then open `client.confi
 ## Development
 
 Run `swift test` for configuration and result-model checks. Use Xcode with an iOS simulator or device for the system authentication flow. With a sandbox tenant, verify sign-in, cancellation, loading UserInfo, refreshing tokens, and signing in as a different user after sign-out.
+
+GitHub Actions builds and tests the package on an iPhone simulator for pull requests and pushes to `main`. To publish a Swift Package Manager version, push a stable tag such as `v0.1.0` on a commit already on `main`. The tag runs the same tests before Actions creates its GitHub Release.
 
 [MIT license](LICENSE)

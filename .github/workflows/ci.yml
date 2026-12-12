@@ -1,0 +1,71 @@
+name: iOS CI and release
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore: ['**/*.md', LICENSE]
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+    paths-ignore: ['**/*.md', LICENSE]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  test:
+    name: Test on iOS Simulator
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate release tag
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Use a stable version tag such as v0.1.0."
+            exit 1
+          fi
+          git merge-base --is-ancestor HEAD origin/main
+
+      - name: Test Swift package on an iPhone simulator
+        shell: bash
+        run: |
+          xcodebuild -version
+          simulator_id=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+
+          devices = json.load(sys.stdin)["devices"]
+          runtimes = [name for name in devices if name.startswith("com.apple.CoreSimulator.SimRuntime.iOS-")]
+          for runtime in sorted(runtimes, key=lambda name: tuple(map(int, name.split("-")[1:])), reverse=True):
+              for device in devices[runtime]:
+                  if device["name"].startswith("iPhone"):
+                      print(device["udid"])
+                      raise SystemExit
+          sys.exit("No available iPhone simulator")
+          ')
+          xcodebuild test -scheme UsersAu -destination "platform=iOS Simulator,id=$simulator_id" \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+
+  release:
+    name: Publish Swift package release
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
