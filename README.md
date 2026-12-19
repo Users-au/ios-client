@@ -26,14 +26,14 @@ Requires iOS 15 or later and Xcode 15 or later. In Xcode, choose **File → Add 
 
 ## Register the app
 
-Ask your tenant administrator for a **public authorization-code client ID** and register this app's exact callback URL. Use a separate client for each platform. The tenant's web application setup issues a confidential client by default. Users.au operators can provision the public client with the server's Laravel Passport tooling. Use the primary HTTPS URL shown in your tenant settings as the issuer.
+In your Users.au project, open **Connected applications (OAuth)** and create an **iOS** application. Enter the Bundle ID from your Xcode target and the exact callback URL for this app. Copy the Client ID and Issuer URL from the application's settings. The iOS application type creates a public client that signs in using S256 PKCE.
 
 Choose either redirect setup.
 
-- **HTTPS (iOS 17.4+)**. Register an exact URL such as `https://app.example.au/oauth/callback`. Add `webcredentials:app.example.au` to the app's Associated Domains entitlement and list the app under `webcredentials.apps` in that domain's `apple-app-site-association` file. A Universal Links association by itself is insufficient for the system authentication session.
+- **HTTPS (iOS 17.4+, build with Xcode 15.3 or later)**. Register an exact URL such as `https://app.example.au/oauth/callback`. Add `webcredentials:app.example.au` to the app's Associated Domains entitlement and list the app under `webcredentials.apps` in that domain's `apple-app-site-association` file.
 - **Custom scheme (iOS 15+)**. Register a reverse-domain scheme you control, such as `au.example.app` under your Xcode target's **Info → URL Types**. Register the full `au.example.app:/oauth/callback` URL in Users.au. The system authentication session receives the callback through AppAuth.
 
-[Apple authentication sessions](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession) · [AppAuth callback setup](https://github.com/openid/AppAuth-iOS#specification)
+[Apple authentication sessions](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession) · [AppAuth callback setup](https://github.com/openid/AppAuth-iOS#specification) · [SwiftUI starter](https://github.com/Users-au/ios-starter-kit)
 
 ## Sign in
 
