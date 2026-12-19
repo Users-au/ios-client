@@ -70,6 +70,10 @@ Store tokens in Keychain if you need to keep the app signed in across launches. 
 
 To sign out, clear the app's tokens and any app session, then open `client.configuration.browserLogoutURL` with `UIApplication.shared.open` to end the Users.au browser session. To offer an explicit account switch, pass `forceLogin: true` to `signIn`. To request a private system browser session, pass `prefersEphemeralSession: true`.
 
+## Manage users from your backend
+
+The [User Management API](https://docs.users.au/guide/server-user-management) needs a server application's secret, so this SDK does not include it. Never put that secret in an app: anyone can extract it from the app package and use it on every user in the project. To let staff block, sign out or delete users from the app, send the request to your own backend. Check that the signed-in person is allowed to do it, then call Users.au with the [Node.js](https://github.com/Users-au/frontend-client#user-management-api-on-nodejs) or [Laravel](https://github.com/Users-au/laravel-client#user-management-api) SDK.
+
 ## Users.au in action
 
 Users.au presents your project's hosted sign-in and verification screens in the system browser. These examples show the hosted experience. Your project settings determine which sign-in methods appear.
