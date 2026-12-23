@@ -8,6 +8,8 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Users-au/ios-client/ci.yml?branch=main&style=flat-square)](https://github.com/Users-au/ios-client/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
+<img src="https://docs.users.au/images/integrations/ios.svg" width="650" alt="iPhone displaying the Users.au system sign-in sheet">
+
 </div>
 
 The SDK opens the iOS system authentication sheet, then returns to your app when sign-in finishes.
