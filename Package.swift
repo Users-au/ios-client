@@ -10,7 +10,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "UsersAu", dependencies: [
-            .product(name: "AppAuth", package: "AppAuth-iOS", condition: .when(platforms: [.iOS])),
+            .product(name: "AppAuth", package: "AppAuth-iOS", condition: .when(platforms: [.iOS, .macCatalyst])),
         ]),
         .testTarget(name: "UsersAuTests", dependencies: ["UsersAu"]),
     ]

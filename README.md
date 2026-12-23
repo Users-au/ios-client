@@ -11,7 +11,7 @@
 </div>
 
 The SDK opens the iOS system authentication sheet, then returns to your app when sign-in finishes.
-Use Swift Package Manager to add the SDK to an iOS 15 or later app.
+Use Swift Package Manager to add the SDK to an iOS 15 or later app. iPad apps built for the Mac with Mac Catalyst can use it too.
 
 | OAuth 2.0 with PKCE | Session renewal | User profiles |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ In your Users.au project, open **Connected applications (OAuth)** and create an 
 Choose either redirect setup.
 
 - **HTTPS (iOS 17.4+, build with Xcode 15.3 or later)**. Register an exact URL such as `https://app.example.au/oauth/callback`. Add `webcredentials:app.example.au` to the app's Associated Domains entitlement and list the app under `webcredentials.apps` in that domain's `apple-app-site-association` file.
-- **Custom scheme (iOS 15+)**. Register a reverse-domain scheme you control, such as `au.example.app` under your Xcode target's **Info → URL Types**. Register the full `au.example.app:/oauth/callback` URL in Users.au. The system authentication session receives the callback through AppAuth.
+- **Custom scheme (iOS 15+ and Mac Catalyst)**. Register a reverse-domain scheme you control, such as `au.example.app` under your Xcode target's **Info → URL Types**. Register the full `au.example.app:/oauth/callback` URL in Users.au. The system authentication session receives the callback through AppAuth.
 
 [Apple authentication sessions](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession) · [AppAuth callback setup](https://github.com/openid/AppAuth-iOS#specification) · [SwiftUI starter](https://github.com/Users-au/ios-starter-kit)
 
